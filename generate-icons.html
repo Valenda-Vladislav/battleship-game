@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Генератор иконок для PWA</title>
+</head>
+<body>
+    <h2>Генерация иконок для PWA</h2>
+    <p>Откройте этот файл в браузере для автоматической генерации иконок.</p>
+    
+    <canvas id="canvas192" width="192" height="192" style="border: 1px solid #ccc; margin: 10px;"></canvas>
+    <canvas id="canvas512" width="512" height="512" style="border: 1px solid #ccc; margin: 10px;"></canvas>
+    
+    <script>
+        function createIcon(size, filename) {
+            const canvas = document.getElementById(`canvas${size}`);
+            const ctx = canvas.getContext('2d');
+            
+            // Очищаем canvas
+            ctx.clearRect(0, 0, size, size);
+            
+            // Фон с градиентом
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Корабль
+            const shipSize = size * 0.4;
+            const shipX = (size - shipSize) / 2;
+            const shipY = size * 0.3;
+            
+            ctx.fillStyle = '#2E8B57';
+            
+            // Палубы корабля
+            const deckHeight = size * 0.05;
+            const deckWidths = [shipSize, shipSize * 0.75, shipSize * 0.5, shipSize * 0.25];
+            
+            deckWidths.forEach((width, index) => {
+                const x = shipX + (shipSize - width) / 2;
+                const y = shipY + index * deckHeight;
+                ctx.fillRect(x, y, width, deckHeight);
+            });
+            
+            // Волны
+            ctx.strokeStyle = '#87CEEB';
+            ctx.lineWidth = size * 0.02;
+            ctx.beginPath();
+            
+            const waveY = size * 0.7;
+            const waveAmplitude = size * 0.05;
+            const waveLength = size * 0.1;
+            
+            for (let x = 0; x <= size; x += waveLength) {
+                const y = waveY + Math.sin(x / waveLength * Math.PI * 2) * waveAmplitude;
+                if (x === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+            ctx.stroke();
+            
+            // Текст
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${size * 0.08}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.fillText('МОРСКОЙ БОЙ', size / 2, size * 0.9);
+            
+            // Скачиваем файл
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+        
+        // Автоматически генерируем иконки при загрузке
+        window.onload = function() {
+            setTimeout(() => createIcon(192, 'icon-192.png'), 1000);
+            setTimeout(() => createIcon(512, 'icon-512.png'), 1500);
+        };
+    </script>
+</body>
+</html>

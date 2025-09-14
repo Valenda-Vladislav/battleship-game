@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Создание иконок для PWA</title>
+</head>
+<body>
+    <canvas id="canvas192" width="192" height="192" style="border: 1px solid #ccc;"></canvas>
+    <canvas id="canvas512" width="512" height="512" style="border: 1px solid #ccc;"></canvas>
+    
+    <script>
+        // Создание иконки 192x192
+        function createIcon192() {
+            const canvas = document.getElementById('canvas192');
+            const ctx = canvas.getContext('2d');
+            
+            // Фон
+            ctx.fillStyle = '#2196F3';
+            ctx.fillRect(0, 0, 192, 192);
+            
+            // Корабль
+            ctx.fillStyle = '#2E8B57';
+            ctx.fillRect(40, 60, 80, 20);
+            ctx.fillRect(50, 50, 60, 20);
+            ctx.fillRect(60, 40, 40, 20);
+            ctx.fillRect(70, 30, 20, 20);
+            
+            // Волны
+            ctx.strokeStyle = '#87CEEB';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            for (let i = 0; i < 192; i += 20) {
+                ctx.moveTo(i, 120);
+                ctx.quadraticCurveTo(i + 10, 110, i + 20, 120);
+            }
+            ctx.stroke();
+            
+            // Скачать
+            const link = document.createElement('a');
+            link.download = 'icon-192.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        // Создание иконки 512x512
+        function createIcon512() {
+            const canvas = document.getElementById('canvas512');
+            const ctx = canvas.getContext('2d');
+            
+            // Фон
+            ctx.fillStyle = '#2196F3';
+            ctx.fillRect(0, 0, 512, 512);
+            
+            // Корабль
+            ctx.fillStyle = '#2E8B57';
+            ctx.fillRect(100, 150, 200, 50);
+            ctx.fillRect(125, 125, 150, 50);
+            ctx.fillRect(150, 100, 100, 50);
+            ctx.fillRect(175, 75, 50, 50);
+            
+            // Волны
+            ctx.strokeStyle = '#87CEEB';
+            ctx.lineWidth = 8;
+            ctx.beginPath();
+            for (let i = 0; i < 512; i += 50) {
+                ctx.moveTo(i, 300);
+                ctx.quadraticCurveTo(i + 25, 280, i + 50, 300);
+            }
+            ctx.stroke();
+            
+            // Скачать
+            const link = document.createElement('a');
+            link.download = 'icon-512.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        // Создаем иконки при загрузке
+        window.onload = function() {
+            setTimeout(createIcon192, 100);
+            setTimeout(createIcon512, 200);
+        };
+    </script>
+</body>
+</html>

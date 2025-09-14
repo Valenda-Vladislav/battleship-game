@@ -1,0 +1,1018 @@
+/* Общие стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+    overflow-x: hidden;
+}
+
+.game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Счет */
+.score-board {
+    display: flex;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    padding: 15px 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.score-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.sound-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sound-control button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 20px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.player-name {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+}
+
+.score {
+    font-size: 2em;
+    font-weight: bold;
+    color: #2196F3;
+}
+
+/* Кнопки */
+.btn-primary, .btn-secondary, .btn-danger {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background: #2196F3;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #1976D2;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+}
+
+.btn-secondary {
+    background: #FF9800;
+    color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #F57C00;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: #f44336;
+    color: white;
+}
+
+.btn-danger:hover:not(:disabled) {
+    background: #d32f2f;
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: #4CAF50;
+    color: white;
+}
+
+.btn-success:hover:not(:disabled) {
+    background: #45a049;
+    transform: translateY(-2px);
+}
+
+.btn-primary:disabled, .btn-secondary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Экран ввода имен */
+.name-input-screen {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.name-input-screen h1 {
+    font-size: 3em;
+    margin-bottom: 30px;
+    color: #333;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.name-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.input-group label {
+    font-weight: bold;
+    color: #555;
+}
+
+.input-group input {
+    padding: 12px 16px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #2196F3;
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+}
+
+/* Экран расстановки кораблей */
+.setup-screen, .battle-screen, .dice-screen, .victory-screen {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.setup-content h2, .battle-content h2, .dice-screen h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+    font-size: 2em;
+}
+
+.game-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.player-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Белый лист бумаги */
+.paper-sheet {
+    background: #ffffff;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin: 10px;
+    position: relative;
+}
+
+.paper-sheet::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(to right, #f0f0f0 1px, transparent 1px),
+        linear-gradient(to bottom, #f0f0f0 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+/* Игровое поле */
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    grid-template-rows: repeat(11, 1fr);
+    gap: 2px;
+    background: #333;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.cell {
+    background: #87CEEB;
+    border: 1px solid #4682B4;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.8em;
+    position: relative;
+}
+
+.cell:hover {
+    background: #B0E0E6;
+    transform: scale(1.05);
+}
+
+.cell.coordinate {
+    background: #4682B4;
+    color: white;
+    cursor: default;
+    font-size: 0.7em;
+}
+
+.cell.coordinate:hover {
+    transform: none;
+    background: #4682B4;
+}
+
+.cell.ship {
+    background: linear-gradient(45deg, #8B4513 0%, #A0522D 50%, #8B4513 100%);
+    border: 2px solid #654321;
+    position: relative;
+    overflow: hidden;
+}
+
+.cell.ship::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    background: linear-gradient(90deg, #DEB887 0%, #F5DEB3 50%, #DEB887 100%);
+    border-radius: 2px;
+}
+
+.cell.ship::after {
+    content: '🚢';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.8em;
+    z-index: 1;
+}
+
+.cell.ship:hover {
+    background: linear-gradient(45deg, #A0522D 0%, #CD853F 50%, #A0522D 100%);
+    transform: scale(1.05);
+}
+
+.cell.ship.invalid {
+    background: #ff4444;
+    border-color: #cc0000;
+    animation: shake 0.5s ease-in-out;
+}
+
+.cell.hit {
+    background: #ff6b6b;
+    color: white;
+    font-size: 1.2em;
+}
+
+.cell.miss {
+    background: #ddd;
+    color: #666;
+    font-size: 1.2em;
+}
+
+.cell.sunk {
+    background: #8B0000;
+    color: white;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Панель кораблей */
+.ships-panel {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.ships-panel h3 {
+    margin-bottom: 15px;
+    color: #333;
+    text-align: center;
+}
+
+.ships-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.ship-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: white;
+    border-radius: 8px;
+    border: 2px solid #ddd;
+    transition: all 0.3s ease;
+}
+
+.ship-container.used {
+    opacity: 0.3;
+    background: #f5f5f5;
+    pointer-events: none;
+}
+
+.ship-item {
+    display: flex;
+    gap: 2px;
+    user-select: none;
+    transition: all 0.3s ease;
+}
+
+.ship-item.clickable {
+    cursor: pointer;
+}
+
+.ship-item.clickable:hover {
+    transform: scale(1.05);
+}
+
+.ship-item.selected {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(33, 150, 243, 0.5);
+    border: 2px solid #2196F3;
+    border-radius: 5px;
+    padding: 2px;
+}
+
+.ship-item.dragging {
+    cursor: grabbing;
+    transform: rotate(5deg) scale(1.1);
+    z-index: 1000;
+    opacity: 0.8;
+}
+
+.ship-cell {
+    width: 25px;
+    height: 25px;
+    background: linear-gradient(45deg, #8B4513 0%, #A0522D 50%, #8B4513 100%);
+    border: 2px solid #654321;
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+}
+
+.ship-cell::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    background: linear-gradient(90deg, #DEB887 0%, #F5DEB3 50%, #DEB887 100%);
+    border-radius: 2px;
+}
+
+.ship-cell::after {
+    content: '🚢';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.8em;
+    z-index: 1;
+}
+
+.ship-label {
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+}
+
+/* Стили для перетаскивания */
+.ship-container:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.ship-container.drag-over {
+    border-color: #2196F3;
+    background: #e3f2fd;
+    transform: scale(1.05);
+}
+
+/* Стили для зоны сброса */
+.drop-zone {
+    border: 2px dashed #2196F3;
+    background: rgba(33, 150, 243, 0.1);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.drop-zone.drag-over {
+    border-color: #1976D2;
+    background: rgba(25, 118, 210, 0.2);
+    transform: scale(1.02);
+}
+
+
+.setup-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* Экран кубика */
+.dice-container {
+    text-align: center;
+}
+
+.dice-section h3 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.dice {
+    width: 100px;
+    height: 100px;
+    background: white;
+    border: 3px solid #333;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+    font-size: 2em;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.dice.rolling {
+    animation: roll 1s ease-in-out;
+}
+
+@keyframes roll {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(90deg); }
+    50% { transform: rotate(180deg); }
+    75% { transform: rotate(270deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.dice-results {
+    display: flex;
+    justify-content: space-around;
+    margin: 30px 0;
+    gap: 20px;
+}
+
+.dice-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+}
+
+.dice-result span:first-child {
+    font-size: 2em;
+    font-weight: bold;
+    color: #2196F3;
+}
+
+.dice-result span:last-child {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Экран битвы */
+.battle-content h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.battle-area {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.player-battle-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 300px;
+}
+
+.player-battle-area h3 {
+    margin: 0;
+    color: #333;
+    font-size: 1.2em;
+}
+
+.player-battle-area.active h3 {
+    color: #2196F3;
+    font-weight: bold;
+}
+
+.player-battle-area.active .paper-sheet {
+    border: 3px solid #2196F3;
+    box-shadow: 0 0 15px rgba(33, 150, 243, 0.3);
+}
+
+.player-battle-area.inactive {
+    opacity: 0.6;
+}
+
+.battle-info {
+    text-align: center;
+    font-size: 0.9em;
+    color: #666;
+    margin-top: 5px;
+}
+
+.battle-info small {
+    display: block;
+    font-size: 0.8em;
+    color: #999;
+    margin-top: 2px;
+}
+
+.battle-controls {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Адаптивность для битвы */
+@media (max-width: 768px) {
+    .battle-area {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .player-battle-area {
+        min-width: 250px;
+    }
+}
+
+/* Экран победы */
+.victory-screen {
+    text-align: center;
+}
+
+.victory-screen h1 {
+    font-size: 3em;
+    color: #4CAF50;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.victory-screen h2 {
+    font-size: 2em;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.victory-stats {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    display: inline-block;
+}
+
+.victory-stats p {
+    margin: 10px 0;
+    font-size: 1.2em;
+    color: #555;
+}
+
+/* Модальное окно */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 15% auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content h3 {
+    margin-bottom: 20px;
+    color: #f44336;
+}
+
+.modal-content p {
+    margin-bottom: 20px;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 10px;
+    }
+    
+    .score-board {
+        padding: 10px 20px;
+        margin-bottom: 15px;
+    }
+    
+    .player-name {
+        font-size: 1em;
+    }
+    
+    .score {
+        font-size: 1.5em;
+    }
+    
+    .name-input-screen {
+        padding: 20px;
+    }
+    
+    .name-input-screen h1 {
+        font-size: 2em;
+        margin-bottom: 20px;
+    }
+    
+    .setup-screen, .battle-screen, .dice-screen, .victory-screen {
+        padding: 20px;
+    }
+    
+    .game-board {
+        max-width: 350px;
+    }
+    
+    .cell {
+        font-size: 0.7em;
+    }
+    
+    .ships-panel {
+        padding: 15px;
+    }
+    
+    .ship-item {
+        padding: 8px;
+        gap: 10px;
+    }
+    
+    .ship-preview .ship-cell {
+        width: 15px;
+        height: 15px;
+    }
+    
+    .dice {
+        width: 80px;
+        height: 80px;
+        font-size: 1.5em;
+    }
+    
+    .dice-results {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .victory-screen h1 {
+        font-size: 2em;
+    }
+    
+    .victory-screen h2 {
+        font-size: 1.5em;
+    }
+    
+    .modal-content {
+        margin: 20% auto;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-board {
+        max-width: 300px;
+    }
+    
+    .cell {
+        font-size: 0.6em;
+    }
+    
+    .btn-primary, .btn-secondary, .btn-danger {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+    
+    .name-input-screen h1 {
+        font-size: 1.8em;
+    }
+    
+    .setup-content h2, .battle-content h2, .dice-screen h2 {
+        font-size: 1.5em;
+    }
+}
+
+/* Анимации загрузки */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #2196F3;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Эффекты для улучшения UX */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in {
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+/* Анимации для уведомлений */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-50px);
+    }
+}
+
+/* Анимации для ячеек */
+.cell.hit {
+    animation: hitAnimation 0.5s ease-out;
+}
+
+.cell.miss {
+    animation: missAnimation 0.3s ease-out;
+}
+
+.cell.sunk {
+    animation: sinkAnimation 1s ease-out;
+}
+
+@keyframes hitAnimation {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); background: #ff4444; }
+    100% { transform: scale(1); }
+}
+
+@keyframes missAnimation {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.8); }
+    100% { transform: scale(1); }
+}
+
+@keyframes sinkAnimation {
+    0% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.1) rotate(2deg); }
+    50% { transform: scale(0.9) rotate(-2deg); }
+    75% { transform: scale(1.05) rotate(1deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Анимации для кораблей при размещении */
+.cell.ship {
+    animation: placeShip 0.3s ease-out;
+}
+
+@keyframes placeShip {
+    0% { 
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% { 
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
+    100% { 
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Анимации для кнопок */
+.btn-primary, .btn-secondary, .btn-danger {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before, .btn-secondary::before, .btn-danger::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-primary:active::before, .btn-secondary:active::before, .btn-danger:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Анимации для кубика */
+.dice.rolling {
+    animation: rollDice 1s ease-in-out;
+}
+
+@keyframes rollDice {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(90deg) scale(1.1); }
+    50% { transform: rotate(180deg) scale(0.9); }
+    75% { transform: rotate(270deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Анимации для экранов */
+.setup-screen, .battle-screen, .dice-screen, .victory-screen {
+    animation: fadeInScreen 0.5s ease-out;
+}
+
+@keyframes fadeInScreen {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Анимации для игрового поля */
+.game-board {
+    animation: boardAppear 0.8s ease-out;
+}
+
+@keyframes boardAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8) rotateY(180deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotateY(0deg);
+    }
+}
+
+/* Анимации для кораблей в панели */
+.ship-item.selected {
+    animation: selectedShip 0.3s ease-out;
+}
+
+@keyframes selectedShip {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Анимации для модального окна */
+.modal {
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+.modal-content {
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Стили для PWA */
+@media (display-mode: standalone) {
+    body {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}

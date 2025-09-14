@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Морской бой</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <meta name="theme-color" content="#2196F3">
+    <meta name="description" content="Классическая игра Морской бой для двух игроков">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Счет -->
+        <div class="score-board">
+            <div class="score-item">
+                <span class="player-name" id="player1-name">Игрок 1</span>
+                <span class="score" id="player1-score">0</span>
+            </div>
+            <div class="score-item">
+                <span class="player-name" id="player2-name">Игрок 2</span>
+                <span class="score" id="player2-score">0</span>
+            </div>
+            <div class="sound-control">
+                <button id="sound-toggle" class="btn-secondary" title="Переключить звук">🔊</button>
+            </div>
+        </div>
+
+        <!-- Ввод имен игроков -->
+        <div class="name-input-screen" id="name-input-screen">
+            <h1>Морской бой</h1>
+            <div class="name-inputs">
+                <div class="input-group">
+                    <label for="player1-input">Имя первого игрока:</label>
+                    <input type="text" id="player1-input" placeholder="Введите имя" maxlength="15">
+                </div>
+                <div class="input-group">
+                    <label for="player2-input">Имя второго игрока:</label>
+                    <input type="text" id="player2-input" placeholder="Введите имя" maxlength="15">
+                </div>
+                <button id="start-game-btn" class="btn-primary">Начать игру</button>
+            </div>
+        </div>
+
+        <!-- Экран расстановки кораблей -->
+        <div class="setup-screen" id="setup-screen" style="display: none;">
+            <div class="setup-content">
+                <h2 id="setup-title">Расстановка кораблей</h2>
+                <div class="game-area">
+                    <div class="player-area">
+                        <div class="paper-sheet">
+                            <div class="game-board" id="setup-board"></div>
+                        </div>
+                        <div class="ships-panel">
+                            <h3>Корабли для расстановки:</h3>
+                            <div class="ships-grid" id="ships-grid">
+                                <!-- 4-палубный корабль -->
+                                <div class="ship-container" data-size="4" data-count="1">
+                                    <div class="ship-item clickable">
+                                        <div class="ship-cell"></div>
+                                        <div class="ship-cell"></div>
+                                        <div class="ship-cell"></div>
+                                        <div class="ship-cell"></div>
+                                    </div>
+                                    <span class="ship-label">4-палубный (1 шт.)</span>
+                                </div>
+                                
+                                <!-- 3-палубные корабли -->
+                                <div class="ship-container" data-size="3" data-count="2">
+                                    <div class="ship-item clickable">
+                                        <div class="ship-cell"></div>
+                                        <div class="ship-cell"></div>
+                                        <div class="ship-cell"></div>
+                                    </div>
+                                    <span class="ship-label">3-палубные (2 шт.)</span>
+                                </div>
+                                <div class="ship-container" data-size="3" data-count="2">
+                                    <div class="ship-item clickable">
+                                        <div class="ship-cell"></div>
+                                        <div class="ship-cell"></div>
+                                        <div class="ship-cell"></div>
+                                    </div>
+                                    <span class="ship-label">3-палубные (2 шт.)</span>
+                                </div>
+                                
+                                <!-- 2-палубные корабли -->
+                                <div class="ship-container" data-size="2" data-count="3">
+                                    <div class="ship-item clickable">
+                                        <div class="ship-cell"></div>
+                                        <div class="ship-cell"></div>
+                                    </div>
+                                    <span class="ship-label">2-палубные (3 шт.)</span>
+                                </div>
+                                <div class="ship-container" data-size="2" data-count="3">
+                                    <div class="ship-item clickable">
+                                        <div class="ship-cell"></div>
+                                        <div class="ship-cell"></div>
+                                    </div>
+                                    <span class="ship-label">2-палубные (3 шт.)</span>
+                                </div>
+                                <div class="ship-container" data-size="2" data-count="3">
+                                    <div class="ship-item clickable">
+                                        <div class="ship-cell"></div>
+                                        <div class="ship-cell"></div>
+                                    </div>
+                                    <span class="ship-label">2-палубные (3 шт.)</span>
+                                </div>
+                                
+                                <!-- 1-палубные корабли -->
+                                <div class="ship-container" data-size="1" data-count="4">
+                                    <div class="ship-item clickable">
+                                        <div class="ship-cell"></div>
+                                    </div>
+                                    <span class="ship-label">1-палубные (4 шт.)</span>
+                                </div>
+                                <div class="ship-container" data-size="1" data-count="4">
+                                    <div class="ship-item clickable">
+                                        <div class="ship-cell"></div>
+                                    </div>
+                                    <span class="ship-label">1-палубные (4 шт.)</span>
+                                </div>
+                                <div class="ship-container" data-size="1" data-count="4">
+                                    <div class="ship-item clickable">
+                                        <div class="ship-cell"></div>
+                                    </div>
+                                    <span class="ship-label">1-палубные (4 шт.)</span>
+                                </div>
+                                <div class="ship-container" data-size="1" data-count="4">
+                                    <div class="ship-item clickable">
+                                        <div class="ship-cell"></div>
+                                    </div>
+                                    <span class="ship-label">1-палубные (4 шт.)</span>
+                                </div>
+                            </div>
+                            <div class="setup-controls">
+                                <button id="rotate-btn" class="btn-secondary">Повернуть</button>
+                                <button id="ready-btn" class="btn-primary" disabled>Готов</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран броска кубика -->
+        <div class="dice-screen" id="dice-screen" style="display: none;">
+            <h2>Определение первого хода</h2>
+            <div class="dice-container">
+                <div class="dice-section">
+                    <h3 id="current-dice-player">Игрок 1 бросает кубик</h3>
+                    <div class="dice" id="dice">
+                        <div class="dice-face">?</div>
+                    </div>
+                    <button id="roll-dice-btn" class="btn-primary">Бросить кубик</button>
+                </div>
+                <div class="dice-results" id="dice-results" style="display: none;">
+                    <div class="dice-result">
+                        <span id="player1-dice-result">0</span>
+                        <span id="player1-dice-name">Игрок 1</span>
+                    </div>
+                    <div class="dice-result">
+                        <span id="player2-dice-result">0</span>
+                        <span id="player2-dice-name">Игрок 2</span>
+                    </div>
+                </div>
+            </div>
+            <button id="start-battle-btn" class="btn-primary" style="display: none;">Начать битву</button>
+        </div>
+
+        <!-- Игровой экран -->
+        <div class="battle-screen" id="battle-screen" style="display: none;">
+            <div class="battle-content">
+                <h2 id="current-turn">Ход игрока</h2>
+                <div class="battle-area">
+                    <div class="player-battle-area">
+                        <h3 id="current-player-name">Игрок 1</h3>
+                        <div class="paper-sheet">
+                            <div class="game-board" id="player1-battle-board"></div>
+                        </div>
+                        <div class="battle-info">
+                            <p>Ваши выстрелы по противнику</p>
+                            <small>Все ваши выстрелы сохраняются здесь</small>
+                        </div>
+                    </div>
+                    <div class="player-battle-area">
+                        <h3 id="opponent-player-name">Игрок 2</h3>
+                        <div class="paper-sheet">
+                            <div class="game-board" id="player2-battle-board"></div>
+                        </div>
+                        <div class="battle-info">
+                            <p>Выстрелы противника по вам</p>
+                            <small>Все выстрелы противника сохраняются здесь</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="battle-controls">
+                    <button id="surrender-btn" class="btn-danger">Сдаться</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран победы -->
+        <div class="victory-screen" id="victory-screen" style="display: none;">
+            <h1>Поздравляем!</h1>
+            <h2 id="winner-name">Игрок победил!</h2>
+            <div class="victory-stats">
+                <p>Количество выстрелов: <span id="total-shots">0</span></p>
+                <p>Точность: <span id="accuracy">0%</span></p>
+            </div>
+            <button id="new-game-btn" class="btn-primary">Новая игра</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно для ошибок -->
+    <div class="modal" id="error-modal">
+        <div class="modal-content">
+            <h3>Ошибка</h3>
+            <p id="error-message"></p>
+            <button id="close-error-btn" class="btn-primary">Понятно</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
